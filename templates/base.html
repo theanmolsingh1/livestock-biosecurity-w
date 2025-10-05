@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LivestockGuard - Biosecurity Platform{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="blob-bg blob-purple animate-blob" style="top: 0; left: -100px; width: 300px; height: 300px;"></div>
+    <div class="blob-bg blob-emerald animate-blob" style="top: 0; right: -100px; width: 300px; height: 300px; animation-delay: 2s;"></div>
+    <div class="blob-bg blob-cyan animate-blob" style="bottom: -150px; left: 100px; width: 300px; height: 300px; animation-delay: 4s;"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-element small emerald animate-float" style="top: 10%; right: 20%; animation-delay: 1s;"></div>
+    <div class="floating-element medium cyan animate-twinkle" style="top: 20%; right: 10%; animation-delay: 3s;"></div>
+    <div class="floating-element small purple animate-float" style="bottom: 20%; left: 10%; animation-delay: 2s;"></div>
+    <div class="floating-element medium emerald animate-twinkle" style="bottom: 10%; right: 30%; animation-delay: 4s;"></div>
+    
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ 'success' if category == 'success' else 'error' if category == 'error' else 'info' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+    
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

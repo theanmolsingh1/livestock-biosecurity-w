@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <!-- Floating Elements -->
+        <div class="floating-element small emerald animate-float" style="top: 2rem; right: 1rem; animation-delay: 1s;"></div>
+        <div class="floating-element medium cyan animate-twinkle" style="top: 4rem; right: 0.5rem; animation-delay: 3s;"></div>
+        
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+            <a href="{{ url_for('dashboard') }}" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="shield" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                </div>
+                <div>
+                    <span class="gradient-text animate-gradient-x" style="font-size: 1.25rem;">LivestockGuard</span>
+                    <p style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); font-weight: 600; margin-top: 0.25rem;">
+                        <i data-lucide="crown" style="width: 0.75rem; height: 0.75rem; color: #f59e0b; display: inline-block; vertical-align: middle; margin-right: 0.25rem;"></i>
+                        Biosecurity Platform
+                    </p>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Navigation -->
+        <nav>
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="sidebar-nav-link {{ 'active' if request.endpoint == 'dashboard' }}">
+                        <i data-lucide="home" class="sidebar-nav-icon"></i>
+                        <span>Dashboard Overview</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="{{ url_for('farms') }}" class="sidebar-nav-link {{ 'active' if request.endpoint == 'farms' }}">
+                        <i data-lucide="building" class="sidebar-nav-icon"></i>
+                        <span>My Farms</span>
+                        <span class="badge badge-success" style="margin-left: auto; font-size: 0.7rem;">3</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-nav-link">
+                        <i data-lucide="alert-triangle" class="sidebar-nav-icon"></i>
+                        <span>Risk Assessment</span>
+                        <span class="badge badge-warning" style="margin-left: auto; font-size: 0.7rem;">AI</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="{{ url_for('protocols') }}" class="sidebar-nav-link {{ 'active' if request.endpoint == 'protocols' }}">
+                        <i data-lucide="check-circle" class="sidebar-nav-icon"></i>
+                        <span>Biosecurity Protocols</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="{{ url_for('training') }}" class="sidebar-nav-link {{ 'active' if request.endpoint == 'training' }}">
+                        <i data-lucide="book-open" class="sidebar-nav-icon"></i>
+                        <span>Training</span>
+                        <span class="badge badge-info" style="margin-left: auto; font-size: 0.7rem;">2 new</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-nav-link">
+                        <i data-lucide="file-text" class="sidebar-nav-icon"></i>
+                        <span>Compliance Tracker</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="{{ url_for('alerts') }}" class="sidebar-nav-link {{ 'active' if request.endpoint == 'alerts' }}">
+                        <i data-lucide="bell" class="sidebar-nav-icon"></i>
+                        <span>Alerts</span>
+                        {% if session.alerts_count and session.alerts_count > 0 %}
+                            <span class="badge badge-danger" style="margin-left: auto; font-size: 0.7rem;">{{ session.alerts_count }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-nav-link">
+                        <i data-lucide="trending-up" class="sidebar-nav-icon"></i>
+                        <span>Reports & Analytics</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-nav-link">
+                        <i data-lucide="message-square" class="sidebar-nav-icon"></i>
+                        <span>Community Forum</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Bottom Navigation -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="#" class="sidebar-nav-link">
+                            <i data-lucide="settings" class="sidebar-nav-icon"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- User Profile -->
+        <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="glass" style="padding: 1rem; margin-bottom: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div style="width: 3rem; height: 3rem; background: linear-gradient(135deg, #10b981, #06b6d4); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1.2rem;">
+                        {{ session.user_name[0] if session.user_name else 'U' }}
+                    </div>
+                    <div style="flex: 1; min-width: 0;">
+                        <p style="font-weight: 700; color: white; font-size: 0.9rem; margin-bottom: 0.25rem;">{{ session.user_name or 'User' }}</p>
+                        <p style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 0.5rem; overflow: hidden; text-overflow: ellipsis;">{{ session.user_email or 'user@example.com' }}</p>
+                        <span class="badge badge-success" style="font-size: 0.6rem;">
+                            {% if session.user_role == 'ADMIN' %}
+                                <i data-lucide="crown" style="width: 0.6rem; height: 0.6rem; display: inline-block; vertical-align: middle; margin-right: 0.25rem;"></i>
+                            {% elif session.user_role == 'VET' %}
+                                <i data-lucide="zap" style="width: 0.6rem; height: 0.6rem; display: inline-block; vertical-align: middle; margin-right: 0.25rem;"></i>
+                            {% else %}
+                                <i data-lucide="target" style="width: 0.6rem; height: 0.6rem; display: inline-block; vertical-align: middle; margin-right: 0.25rem;"></i>
+                            {% endif %}
+                            {{ session.user_role or 'FARMER' }}
+                        </span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="#" class="btn btn-secondary" style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">
+                        <i data-lucide="user" style="width: 0.8rem; height: 0.8rem;"></i>
+                        Profile
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="btn btn-danger" style="flex: 1; padding: 0.5rem; font-size: 0.8rem;">
+                        <i data-lucide="log-out" style="width: 0.8rem; height: 0.8rem;"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <!-- Floating Elements -->
+            <div class="floating-element small emerald animate-float" style="top: 1rem; right: 5rem; animation-delay: 1s;"></div>
+            <div class="floating-element medium cyan animate-twinkle" style="top: 1.5rem; right: 8rem; animation-delay: 3s;"></div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                {% block dashboard_header %}
+                <div>
+                    <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;" class="gradient-text animate-gradient-x">
+                        Dashboard
+                    </h1>
+                    <p style="color: rgba(255, 255, 255, 0.8); font-weight: 600; font-size: 1.1rem;">
+                        Welcome back to your biosecurity platform
+                    </p>
+                </div>
+                {% endblock %}
+                
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <button class="btn btn-primary">
+                        <i data-lucide="bell" style="width: 1rem; height: 1rem;"></i>
+                        Notifications
+                        {% if session.alerts_count and session.alerts_count > 0 %}
+                            <span class="badge badge-danger" style="margin-left: 0.5rem; font-size: 0.7rem;">{{ session.alerts_count }}</span>
+                        {% endif %}
+                    </button>
+                    <div class="glass" style="padding: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 0.75rem; height: 0.75rem; background: #10b981; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                        <span style="color: rgba(255, 255, 255, 0.9); font-weight: 600;">System Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="main-body">
+            {% block dashboard_content %}
+            <!-- Default dashboard content -->
+            {% endblock %}
+        </div>
+    </main>
+</div>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mobile sidebar toggle (for smaller screens)
+    function toggleMobileSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('open');
+    }
+    
+    // Add mobile menu button for responsive design
+    if (window.innerWidth <= 768) {
+        const header = document.querySelector('.main-header');
+        const menuButton = document.createElement('button');
+        menuButton.innerHTML = '<i data-lucide="menu"></i>';
+        menuButton.className = 'btn btn-secondary';
+        menuButton.style.position = 'absolute';
+        menuButton.style.left = '1rem';
+        menuButton.style.top = '1rem';
+        menuButton.onclick = toggleMobileSidebar;
+        header.appendChild(menuButton);
+        lucide.createIcons();
+    }
+</script>
+{% endblock %}

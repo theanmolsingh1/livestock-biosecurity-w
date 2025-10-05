@@ -1,0 +1,67 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Training Modules - LivestockGuard{% endblock %}
+
+{% block dashboard_content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;" class="gradient-text animate-gradient-x">
+        🎓 Training Modules
+    </h1>
+    <p style="color: rgba(255, 255, 255, 0.8); font-weight: 600; font-size: 1.1rem;">
+        Enhance your knowledge and skills with our comprehensive training programs
+    </p>
+</div>
+
+<!-- Training Modules -->
+{% if modules %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;">
+    {% for module in modules %}
+    <div class="card">
+        <div class="card-header">
+            <div style="display: flex; align-items: center; justify-content: between; margin-bottom: 1rem;">
+                <h3 class="card-title">{{ module.title }}</h3>
+                <span class="badge badge-primary">{{ module.category }}</span>
+            </div>
+            <p class="card-description">{{ module.description }}</p>
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; color: rgba(255, 255, 255, 0.8);">
+                <i data-lucide="clock" style="width: 1rem; height: 1rem;"></i>
+                <span>{{ module.duration }} minutes</span>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                <i data-lucide="calendar" style="width: 0.9rem; height: 0.9rem;"></i>
+                <span>Added {{ module.created_at[:10] if module.created_at else 'Recently' }}</span>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 0.75rem;">
+            <button class="btn btn-primary" style="flex: 1; padding: 0.75rem; font-size: 0.9rem;">
+                <i data-lucide="play" style="width: 0.9rem; height: 0.9rem;"></i>
+                Start Training
+            </button>
+            <button class="btn btn-secondary" style="padding: 0.75rem;">
+                <i data-lucide="bookmark" style="width: 0.9rem; height: 0.9rem;"></i>
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<!-- Empty State -->
+<div class="card" style="text-align: center; padding: 4rem;">
+    <div style="font-size: 4rem; margin-bottom: 1.5rem;">🎓</div>
+    <h2 class="card-title" style="margin-bottom: 1rem;">No Training Modules Available</h2>
+    <p class="card-description" style="font-size: 1.1rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+        Training modules will appear here to help you enhance your biosecurity knowledge and skills.
+    </p>
+</div>
+{% endif %}
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+</script>
+{% endblock %}

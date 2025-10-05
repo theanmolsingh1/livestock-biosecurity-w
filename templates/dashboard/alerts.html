@@ -1,0 +1,124 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Alerts & Notifications - LivestockGuard{% endblock %}
+
+{% block dashboard_content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;" class="gradient-text animate-gradient-x">
+        🔔 Alerts & Notifications
+    </h1>
+    <p style="color: rgba(255, 255, 255, 0.8); font-weight: 600; font-size: 1.1rem;">
+        Stay informed about important events and updates related to your farm
+    </p>
+</div>
+
+<!-- Alerts -->
+{% if alerts %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 1.5rem;">
+    {% for alert in alerts %}
+    <div class="card alert-card {% if not alert.is_read %}unread-alert{% endif %}" data-alert-id="{{ alert.id }}">
+        <div style="display: flex; align-items: flex-start; justify-content: between; margin-bottom: 1rem;">
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                    {% if alert.type == 'CRITICAL' %}
+                        <div style="width: 2rem; height: 2rem; background: linear-gradient(135deg, #ef4444, #dc2626); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="alert-triangle" style="width: 1rem; height: 1rem; color: white;"></i>
+                        </div>
+                    {% elif alert.type == 'WARNING' %}
+                        <div style="width: 2rem; height: 2rem; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="alert-circle" style="width: 1rem; height: 1rem; color: white;"></i>
+                        </div>
+                    {% else %}
+                        <div style="width: 2rem; height: 2rem; background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="info" style="width: 1rem; height: 1rem; color: white;"></i>
+                        </div>
+                    {% endif %}
+                    <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">{{ alert.title }}</h3>
+                </div>
+                <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">{{ alert.message }}</p>
+            </div>
+            {% if not alert.is_read %}
+                <span class="badge badge-danger">New</span>
+            {% endif %}
+        </div>
+        
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                <i data-lucide="calendar" style="width: 0.9rem; height: 0.9rem;"></i>
+                <span>{{ alert.created_at[:16] if alert.created_at else 'Recently' }}</span>
+            </div>
+            
+            {% if not alert.is_read %}
+                <button class="btn btn-secondary mark-read-btn" data-alert-id="{{ alert.id }}" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    Mark as Read
+                </button>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<!-- Empty State -->
+<div class="card" style="text-align: center; padding: 4rem;">
+    <div style="font-size: 4rem; margin-bottom: 1.5rem;">🔔</div>
+    <h2 class="card-title" style="margin-bottom: 1rem;">No Alerts</h2>
+    <p class="card-description" style="font-size: 1.1rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+        You're all caught up! There are no new alerts or notifications at this time.
+    </p>
+</div>
+{% endif %}
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mark alert as read
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('mark-read-btn')) {
+            const alertId = e.target.getAttribute('data-alert-id');
+            markAlertAsRead(alertId);
+        }
+    });
+    
+    function markAlertAsRead(alertId) {
+        fetch(`/api/mark_alert_read/${alertId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Remove the "New" badge and mark read button
+                const alertCard = document.querySelector(`.alert-card[data-alert-id="${alertId}"]`);
+                if (alertCard) {
+                    alertCard.classList.remove('unread-alert');
+                    const newBadge = alertCard.querySelector('.badge-danger');
+                    if (newBadge) {
+                        newBadge.remove();
+                    }
+                    const markReadBtn = alertCard.querySelector('.mark-read-btn');
+                    if (markReadBtn) {
+                        markReadBtn.remove();
+                    }
+                    showNotification('Alert marked as read', 'success');
+                }
+            } else {
+                showNotification('Error marking alert as read', 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('Error marking alert as read', 'error');
+        });
+    }
+</script>
+
+<style>
+    .unread-alert {
+        border-left: 4px solid #10b981;
+        background: rgba(16, 185, 129, 0.05);
+    }
+</style>
+{% endblock %}

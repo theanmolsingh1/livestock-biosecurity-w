@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}All Farmers - LivestockGuard Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% include "dashboard/sidebar.html" %}
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <!-- Floating Elements -->
+            <div class="floating-element small emerald animate-float" style="top: 1rem; right: 5rem; animation-delay: 1s;"></div>
+            <div class="floating-element medium cyan animate-twinkle" style="top: 1.5rem; right: 8rem; animation-delay: 3s;"></div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;" class="gradient-text animate-gradient-x">
+                        👥 All Farmers
+                    </h1>
+                    <p style="color: rgba(255, 255, 255, 0.8); font-weight: 600; font-size: 1.1rem;">
+                        View and manage all registered farmers in your system
+                    </p>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <div class="glass" style="padding: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 0.75rem; height: 0.75rem; background: #10b981; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                        <span style="color: rgba(255, 255, 255, 0.9); font-weight: 600;">System Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="main-body">
+            <!-- Stats Summary -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon blue">
+                        <i data-lucide="users" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">{{ farmers|length }}</div>
+                    <div class="stat-label">Total Farmers</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-icon emerald">
+                        <i data-lucide="building" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">
+                        {% set total_farms = farmers|sum(attribute='farm_count') %}
+                        {{ total_farms or 0 }}
+                    </div>
+                    <div class="stat-label">Total Farms</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-icon orange">
+                        <i data-lucide="trending-up" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">98.5%</div>
+                    <div class="stat-label">Avg Compliance</div>
+                </div>
+            </div>
+            
+            <!-- Farmers Table -->
+            {% if farmers %}
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">_farmer List</h2>
+                    <p class="card-description">All registered farmers in the system</p>
+                </div>
+                
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Farmer</th>
+                                <th>Email</th>
+                                <th>Farms</th>
+                                <th>Compliance</th>
+                                <th>Status</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for farmer in farmers %}
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div style="width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, #10b981, #06b6d4); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">
+                                            {{ farmer.name[0] if farmer.name else 'F' }}
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600;">{{ farmer.name }}</div>
+                                            <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">ID: {{ farmer.id }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="mailto:{{ farmer.email }}" style="color: #10b981; text-decoration: none;">{{ farmer.email }}</a>
+                                </td>
+                                <td>
+                                    <span class="badge badge-primary">{{ farmer.farm_count or 0 }} farms</span>
+                                </td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <div style="width: 40px; height: 4px; background: rgba(255, 255, 255, 0.2); border-radius: 2px; overflow: hidden;">
+                                            <div style="height: 100%; width: 98.5%; background: #10b981;"></div>
+                                        </div>
+                                        <span>98.5%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-success">Active</span>
+                                </td>
+                                <td style="color: rgba(255, 255, 255, 0.7);">
+                                    {{ farmer.created_at[:10] if farmer.created_at else 'N/A' }}
+                                </td>
+                                <td>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">
+                                            <i data-lucide="eye" style="width: 0.8rem; height: 0.8rem;"></i>
+                                        </button>
+                                        <button class="btn btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">
+                                            <i data-lucide="mail" style="width: 0.8rem; height: 0.8rem;"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="card" style="text-align: center; padding: 3rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">👥</div>
+                <h2 class="card-title">No Farmers Found</h2>
+                <p class="card-description" style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    There are no farmers registered in the system yet.
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+</script>
+{% endblock %}

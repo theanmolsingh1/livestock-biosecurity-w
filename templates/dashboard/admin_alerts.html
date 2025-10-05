@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}System Alerts - LivestockGuard Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% include "dashboard/sidebar.html" %}
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <!-- Floating Elements -->
+            <div class="floating-element small emerald animate-float" style="top: 1rem; right: 5rem; animation-delay: 1s;"></div>
+            <div class="floating-element medium cyan animate-twinkle" style="top: 1.5rem; right: 8rem; animation-delay: 3s;"></div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;" class="gradient-text animate-gradient-x">
+                        🔔 System Alerts
+                    </h1>
+                    <p style="color: rgba(255, 255, 255, 0.8); font-weight: 600; font-size: 1.1rem;">
+                        Monitor and manage system-wide alerts and notifications
+                    </p>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <button class="btn btn-primary">
+                        <i data-lucide="refresh-cw" style="width: 1rem; height: 1rem;"></i>
+                        Refresh
+                    </button>
+                    <div class="glass" style="padding: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 0.75rem; height: 0.75rem; background: #10b981; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                        <span style="color: rgba(255, 255, 255, 0.9); font-weight: 600;">System Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="main-body">
+            <!-- Filters -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label class="form-label">Alert Type</label>
+                        <select class="form-select">
+                            <option>All Types</option>
+                            <option>CRITICAL</option>
+                            <option>WARNING</option>
+                            <option>INFO</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label class="form-label">Status</label>
+                        <select class="form-select">
+                            <option>All Statuses</option>
+                            <option>Unread</option>
+                            <option>Read</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label class="form-label">Date Range</label>
+                        <select class="form-select">
+                            <option>Last 24 Hours</option>
+                            <option selected>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+                        <button class="btn btn-secondary">
+                            <i data-lucide="filter" style="width: 1rem; height: 1rem;"></i>
+                            Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Summary -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon red">
+                        <i data-lucide="alert-triangle" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">
+                        {% set critical_count = alerts|selectattr('type', 'equalto', 'CRITICAL')|list|length %}
+                        {{ critical_count }}
+                    </div>
+                    <div class="stat-label">Critical Alerts</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-icon orange">
+                        <i data-lucide="alert-circle" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">
+                        {% set warning_count = alerts|selectattr('type', 'equalto', 'WARNING')|list|length %}
+                        {{ warning_count }}
+                    </div>
+                    <div class="stat-label">Warning Alerts</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-icon blue">
+                        <i data-lucide="info" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">
+                        {% set info_count = alerts|selectattr('type', 'equalto', 'INFO')|list|length %}
+                        {{ info_count }}
+                    </div>
+                    <div class="stat-label">Info Alerts</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-icon emerald">
+                        <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">
+                        {% set unread_count = alerts|selectattr('is_read', 'equalto', 0)|list|length %}
+                        {{ unread_count }}
+                    </div>
+                    <div class="stat-label">Unread Alerts</div>
+                </div>
+            </div>
+            
+            <!-- Alerts List -->
+            {% if alerts %}
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All System Alerts</h2>
+                    <p class="card-description">Recent alerts from all users in the system</p>
+                </div>
+                
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Alert</th>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for alert in alerts %}
+                            <tr>
+                                <td>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 0.25rem;">{{ alert.title }}</div>
+                                        <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">{{ alert.message[:50] }}...</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <div style="width: 1.5rem; height: 1.5rem; background: linear-gradient(135deg, #10b981, #06b6d4); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.7rem;">
+                                            {{ alert.user_name[0] if alert.user_name else 'U' }}
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 500;">{{ alert.user_name or 'Unknown User' }}</div>
+                                            <div style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.6);">{{ alert.user_email or 'N/A' }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-{% if alert.type == 'CRITICAL' %}danger{% elif alert.type == 'WARNING' %}warning{% else %}info{% endif %}">
+                                        {{ alert.type }}
+                                    </span>
+                                </td>
+                                <td style="color: rgba(255, 255, 255, 0.7);">
+                                    {{ alert.created_at[:16] if alert.created_at else 'N/A' }}
+                                </td>
+                                <td>
+                                    <span class="badge badge-{% if alert.is_read %}success{% else %}warning{% endif %}">
+                                        {{ 'Read' if alert.is_read else 'Unread' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">
+                                            <i data-lucide="eye" style="width: 0.8rem; height: 0.8rem;"></i>
+                                        </button>
+                                        {% if not alert.is_read %}
+                                        <button class="btn btn-secondary mark-read-btn" data-alert-id="{{ alert.id }}" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">
+                                            <i data-lucide="check" style="width: 0.8rem; height: 0.8rem;"></i>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="color: rgba(255, 255, 255, 0.7);">
+                        Showing {{ alerts|length }} of {{ alerts|length }} alerts
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-secondary" disabled>
+                            <i data-lucide="chevron-left" style="width: 1rem; height: 1rem;"></i>
+                        </button>
+                        <button class="btn btn-primary">
+                            1
+                        </button>
+                        <button class="btn btn-secondary" disabled>
+                            <i data-lucide="chevron-right" style="width: 1rem; height: 1rem;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="card" style="text-align: center; padding: 3rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🔔</div>
+                <h2 class="card-title">No System Alerts</h2>
+                <p class="card-description" style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    There are no system alerts at this time.
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mark alert as read
+    document.querySelectorAll('.mark-read-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const alertId = this.getAttribute('data-alert-id');
+            markAlertAsRead(alertId, this);
+        });
+    });
+    
+    function markAlertAsRead(alertId, button) {
+        fetch(`/api/mark_alert_read/${alertId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Update button UI
+                button.innerHTML = '<i data-lucide="check" style="width: 0.8rem; height: 0.8rem;"></i>';
+                button.classList.remove('btn-secondary');
+                button.classList.add('btn-success');
+                button.disabled = true;
+                lucide.createIcons();
+                
+                // Show notification
+                showNotification('Alert marked as read', 'success');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('Error marking alert as read', 'error');
+        });
+    }
+    
+    // Show notification function
+    function showNotification(message, type) {
+        // Simple notification implementation
+        alert(`${type.toUpperCase()}: ${message}`);
+    }
+</script>
+{% endblock %}

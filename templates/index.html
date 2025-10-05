@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block title %}LivestockGuard - Advanced Biosecurity Platform{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<header class="header">
+    <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+        <a href="{{ url_for('index') }}" class="logo">
+            <div class="logo-icon">
+                <i data-lucide="shield" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+            </div>
+            <span class="gradient-text animate-gradient-x">LivestockGuard</span>
+        </a>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                {% if session.user_id %}
+                    <li><a href="{{ url_for('dashboard') }}" class="btn btn-primary">Dashboard</a></li>
+                    <li><a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" class="btn btn-primary">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section style="padding: 6rem 2rem; text-align: center; position: relative; overflow: hidden;">
+    <div class="bg-grid-pattern" style="position: absolute; inset: 0; opacity: 0.5;"></div>
+    
+    <div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 10;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h1 style="font-size: 4rem; font-weight: 900; margin-bottom: 2rem; line-height: 1.1;" class="gradient-text animate-gradient-x text-shadow">
+                🛡️ Advanced Livestock Biosecurity Platform
+            </h1>
+            
+            <p style="font-size: 1.5rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 3rem; font-weight: 600; line-height: 1.6;">
+                Protect your livestock with AI-powered risk assessment, real-time monitoring, and comprehensive biosecurity protocols. Join thousands of farmers securing their operations.
+            </p>
+            
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                {% if not session.user_id %}
+                    <!-- <a href="{{ url_for('login') }}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.2rem;">
+                        <i data-lucide="log-in" style="width: 1.25rem; height: 1.25rem;"></i>
+                        Login
+                    </a> -->
+                    <!-- <a href="#features" class="btn btn-secondary" style="padding: 1rem 2rem; font-size: 1.2rem;">
+                        <i data-lucide="play-circle" style="width: 1.25rem; height: 1.25rem;"></i>
+                        Watch Demo
+                    </a> -->
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.2rem;">
+                        <i data-lucide="layout-dashboard" style="width: 1.25rem; height: 1.25rem;"></i>
+                        Go to Dashboard
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Hero Stats -->
+        <div style="margin-top: 4rem;">
+            <div class="stats-grid" style="max-width: 600px; margin: 0 auto; grid-template-columns: repeat(3, 1fr);">
+                <div class="glass" style="padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 900; color: #10b981; margin-bottom: 0.5rem;">10K+</div>
+                    <div style="color: rgba(255, 255, 255, 0.7); font-weight: 600;">Active Farms</div>
+                </div>
+                <div class="glass" style="padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 900; color: #06b6d4; margin-bottom: 0.5rem;">99.9%</div>
+                    <div style="color: rgba(255, 255, 255, 0.7); font-weight: 600;">Uptime</div>
+                </div>
+                <div class="glass" style="padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 900; color: #8b5cf6; margin-bottom: 0.5rem;">24/7</div>
+                    <div style="color: rgba(255, 255, 255, 0.7); font-weight: 600;">Monitoring</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" style="padding: 6rem 2rem; position: relative;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;" class="gradient-text">
+                🚀 Powerful Features
+            </h2>
+            <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto;">
+                Everything you need to maintain the highest biosecurity standards for your livestock operations.
+            </p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+            <!-- AI Risk Assessment -->
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="stat-card-icon orange">
+                            <i data-lucide="brain" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">AI Risk Assessment</h3>
+                            <div class="badge badge-warning">AI Powered</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Advanced machine learning algorithms analyze patterns, predict potential threats, and provide actionable insights to prevent disease outbreaks before they happen.
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <ul style="list-style: none; color: rgba(255, 255, 255, 0.8);">
+                        <li style="margin-bottom: 0.5rem;">✅ Real-time threat detection</li>
+                        <li style="margin-bottom: 0.5rem;">✅ Predictive analytics</li>
+                        <li style="margin-bottom: 0.5rem;">✅ Custom risk scoring</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Farm Management -->
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="stat-card-icon emerald">
+                            <i data-lucide="building" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Farm Management</h3>
+                            <div class="badge badge-success">Essential</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Comprehensive farm profile management with livestock tracking, facility monitoring, and automated compliance reporting for multiple locations.
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <ul style="list-style: none; color: rgba(255, 255, 255, 0.8);">
+                        <li style="margin-bottom: 0.5rem;">🏭 Multi-farm support</li>
+                        <li style="margin-bottom: 0.5rem;">📊 Livestock tracking</li>
+                        <li style="margin-bottom: 0.5rem;">📋 Automated reports</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Biosecurity Protocols -->
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="stat-card-icon blue">
+                            <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Biosecurity Protocols</h3>
+                            <div class="badge badge-info">Compliance</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Step-by-step protocols, compliance checklists, and automated monitoring to ensure your farm meets all biosecurity standards and regulations.
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <ul style="list-style: none; color: rgba(255, 255, 255, 0.8);">
+                        <li style="margin-bottom: 0.5rem;">✅ Interactive checklists</li>
+                        <li style="margin-bottom: 0.5rem;">📚 Protocol library</li>
+                        <li style="margin-bottom: 0.5rem;">🔄 Auto-compliance tracking</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Training Modules -->
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="stat-card-icon blue">
+                            <i data-lucide="book-open" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Training Modules</h3>
+                            <div class="badge badge-info">Interactive</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Interactive training courses, certification programs, and knowledge assessments to keep your team updated on the latest biosecurity practices.
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <ul style="list-style: none; color: rgba(255, 255, 255, 0.8);">
+                        <li style="margin-bottom: 0.5rem;">🎓 Certification programs</li>
+                        <li style="margin-bottom: 0.5rem;">📱 Mobile learning</li>
+                        <li style="margin-bottom: 0.5rem;">🏆 Progress tracking</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Real-time Alerts -->
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="stat-card-icon red">
+                            <i data-lucide="bell" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Real-time Alerts</h3>
+                            <div class="badge badge-danger">Critical</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Instant notifications for disease outbreaks, regulatory changes, and critical biosecurity events in your area with customizable alert preferences.
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <ul style="list-style: none; color: rgba(255, 255, 255, 0.8);">
+                        <li style="margin-bottom: 0.5rem;">🚨 Instant notifications</li>
+                        <li style="margin-bottom: 0.5rem;">📍 Location-based alerts</li>
+                        <li style="margin-bottom: 0.5rem;">⚙️ Custom preferences</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Analytics Dashboard -->
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="stat-card-icon emerald">
+                            <i data-lucide="trending-up" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Analytics Dashboard</h3>
+                            <div class="badge badge-success">Insights</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="card-description">
+                    Comprehensive analytics and reporting tools to track performance, identify trends, and make data-driven decisions for your biosecurity strategy.
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <ul style="list-style: none; color: rgba(255, 255, 255, 0.8);">
+                        <li style="margin-bottom: 0.5rem;">📊 Performance metrics</li>
+                        <li style="margin-bottom: 0.5rem;">📈 Trend analysis</li>
+                        <li style="margin-bottom: 0.5rem;">📑 Custom reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section style="padding: 6rem 2rem; text-align: center; position: relative;">
+    <div style="max-width: 800px; margin: 0 auto;">
+        <div class="glass-strong" style="padding: 4rem 3rem; position: relative; overflow: hidden;">
+            <div class="bg-grid-pattern" style="position: absolute; inset: 0; opacity: 0.3;"></div>
+            
+            <div style="position: relative; z-index: 10;">
+                <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 1.5rem;" class="gradient-text animate-gradient-x">
+                    🚀 Ready to Secure Your Livestock?
+                </h2>
+                <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 2.5rem; font-weight: 600;">
+                    Join thousands of farmers who trust LivestockGuard to protect their operations. Login to access your dashboard.
+                </p>
+                
+                {% if not session.user_id %}
+                    <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="{{ url_for('login') }}" class="btn btn-primary animate-pulse-glow" style="padding: 1.25rem 2.5rem; font-size: 1.2rem;">
+                            <i data-lucide="log-in" style="width: 1.25rem; height: 1.25rem;"></i>
+                            Login
+                        </a>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary animate-pulse-glow" style="padding: 1.25rem 2.5rem; font-size: 1.2rem;">
+                        <i data-lucide="layout-dashboard" style="width: 1.25rem; height: 1.25rem;"></i>
+                        Go to Dashboard
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer style="background: rgba(0, 0, 0, 0.3); padding: 3rem 2rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+        <div class="logo" style="justify-content: center; margin-bottom: 2rem;">
+            <div class="logo-icon">
+                <i data-lucide="shield" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+            </div>
+            <span class="gradient-text animate-gradient-x">LivestockGuard</span>
+        </div>
+        
+        <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 2rem; font-weight: 500;">
+            Advanced biosecurity platform for modern livestock operations. Protecting farms with AI-powered insights and comprehensive monitoring solutions.
+        </p>
+        
+        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; color: rgba(255, 255, 255, 0.5); font-weight: 500;">
+            <p>&copy; 2024 LivestockGuard. All rights reserved. Built with 💚 for farmers worldwide.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Auto-hide flash messages
+    setTimeout(() => {
+        const flashMessages = document.querySelector('.flash-messages');
+        if (flashMessages) {
+            flashMessages.style.opacity = '0';
+            flashMessages.style.transform = 'translateX(100%)';
+            setTimeout(() => flashMessages.remove(), 500);
+        }
+    }, 5000);
+</script>
+{% endblock %}

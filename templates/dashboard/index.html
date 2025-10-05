@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LivestockGuard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% include "dashboard/sidebar.html" %}
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <!-- Floating Elements -->
+            <div class="floating-element small emerald animate-float" style="top: 1rem; right: 5rem; animation-delay: 1s;"></div>
+            <div class="floating-element medium cyan animate-twinkle" style="top: 1.5rem; right: 8rem; animation-delay: 3s;"></div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;" class="gradient-text animate-gradient-x">
+                        🚀 Dashboard Overview
+                    </h1>
+                    <p style="color: rgba(255, 255, 255, 0.8); font-weight: 600; font-size: 1.1rem;">
+                        Monitor your farm's biosecurity status with AI-powered insights
+                    </p>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <button class="btn btn-primary">
+                        <i data-lucide="bell" style="width: 1rem; height: 1rem;"></i>
+                        Notifications
+                        {% if alerts_count and alerts_count > 0 %}
+                            <span class="badge badge-danger" style="margin-left: 0.5rem; font-size: 0.7rem;">{{ alerts_count }}</span>
+                        {% endif %}
+                    </button>
+                    <div class="glass" style="padding: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 0.75rem; height: 0.75rem; background: #10b981; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                        <span style="color: rgba(255, 255, 255, 0.9); font-weight: 600;">System Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="main-body">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon emerald">
+                        <i data-lucide="building" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">{{ farms_count or 0 }}</div>
+                    <div class="stat-label">Active Farms</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-icon blue">
+                        <i data-lucide="shield-check" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">98.5%</div>
+                    <div class="stat-label">Compliance Score</div>
+                </div>
+                
+                <!-- <div class="stat-card">
+                    <div class="stat-card-icon orange">
+                        <i data-lucide="alert-triangle" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">{{ alerts_count or 0 }}</div>
+                    <div class="stat-label">Active Alerts</div>
+                </div>
+                 -->
+                <div class="stat-card">
+                    <div class="stat-card-icon emerald">
+                        <i data-lucide="trending-up" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stat-value">+15.2%</div>
+                    <div class="stat-label">Risk Reduction</div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h2 class="card-title">⚡ Quick Actions</h2>
+                    <p class="card-description">Frequently used tools and shortcuts</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <a href="{{ url_for('farms') }}" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.5rem; height: auto;">
+                        <i data-lucide="plus" style="width: 1.5rem; height: 1.5rem;"></i>
+                        <span>Add New Farm</span>
+                    </a>
+                    <a href="{{ url_for('protocols') }}" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.5rem; height: auto;">
+                        <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem;"></i>
+                        <span>Run Protocol Check</span>
+                    </a>
+                    <a href="{{ url_for('training') }}" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.5rem; height: auto;">
+                        <i data-lucide="book-open" style="width: 1.5rem; height: 1.5rem;"></i>
+                        <span>Start Training</span>
+                    </a>
+                    <a href="#" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.5rem; height: auto;">
+                        <i data-lucide="file-plus" style="width: 1.5rem; height: 1.5rem;"></i>
+                        <span>Generate Report</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Recent Alerts -->
+            {% if recent_alerts %}
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🚨 Recent Alerts</h2>
+                    <p class="card-description">Latest notifications and updates</p>
+                </div>
+                
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Alert</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for alert in recent_alerts %}
+                            <tr>
+                                <td>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 0.25rem;">{{ alert.title }}</div>
+                                        <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">{{ alert.message[:50] }}...</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-{{ 'danger' if alert.type == 'CRITICAL' else 'warning' if alert.type == 'WARNING' else 'info' }}">
+                                        {{ alert.type }}
+                                    </span>
+                                </td>
+                                <td style="color: rgba(255, 255, 255, 0.7);">
+                                    {{ alert.created_at[:16] if alert.created_at else 'N/A' }}
+                                </td>
+                                <td>
+                                    <span class="badge badge-{{ 'success' if alert.is_read else 'warning' }}">
+                                        {{ 'Read' if alert.is_read else 'Unread' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if not alert.is_read %}
+                                        <button onclick="markAsRead({{ alert.id }})" class="btn btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">
+                                            Mark as Read
+                                        </button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <a href="{{ url_for('alerts') }}" class="btn btn-primary">
+                        <i data-lucide="bell" style="width: 1rem; height: 1rem;"></i>
+                        View All Alerts
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="card" style="text-align: center; padding: 3rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                <h2 class="card-title">All Clear!</h2>
+                <p class="card-description" style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    No active alerts at the moment. Your biosecurity systems are running smoothly.
+                </p>
+                <a href="{{ url_for('alerts') }}" class="btn btn-primary">
+                    <i data-lucide="bell" style="width: 1rem; height: 1rem;"></i>
+                    View Alert History
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mark alert as read
+    function markAsRead(alertId) {
+        fetch(`/api/mark_alert_read/${alertId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+    
+    // Auto-refresh alerts count every 30 seconds
+    setInterval(() => {
+        // In a real app, you'd fetch updated alert counts here
+        console.log('Refreshing alert counts...');
+    }, 30000);
+</script>
+{% endblock %}
